@@ -442,7 +442,7 @@ function tRank(){
 }
 
 /* ---------- events ---------- */
-app.addEventListener('click',e=>{
+function onClick(e){
   const el=e.target.closest('[data-act]');if(!el)return;
   const a=el.getAttribute('data-act'),pid=el.getAttribute('data-pid'),n=currentNight();
   const P=id=>n?n.players.filter(p=>p.id===id)[0]:null;
@@ -473,7 +473,9 @@ app.addEventListener('click',e=>{
   else if(a==='reset'){confirmModal('Borrar todo','Se elimina TODO el historial y las estadísticas, para siempre. No se puede deshacer.',true,()=>{
     Object.keys(nights).forEach(id=>removeNightDoc(id));roster=DEFAULT.slice();saveRoster();
     const fn=freshNight(roster);saveNight(fn);currentId=fn.id;tab='noche';viewNightId=null;savePrefs();closeSheet();render();});}
-});
+}
+app.addEventListener('click',onClick);
+document.getElementById('sheet').addEventListener('click',onClick);
 app.addEventListener('input',e=>{const el=e.target.closest('[data-cash]');if(!el)return;const n=currentNight();if(!n)return;
   const pid=el.getAttribute('data-cash'),p=n.players.filter(x=>x.id===pid)[0];if(!p)return;
   const v=el.value.replace(/[^0-9.]/g,'');p.cashOut=(v===''?'':v);
